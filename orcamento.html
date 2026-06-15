@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagliaro | Orçamento</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="quote-page">
+    <div class="quote-actions">
+      <button type="button" class="back-button" id="back-builder">Voltar ao gerador</button>
+      <button type="button" class="print-button" id="print-quote">Imprimir / salvar PDF</button>
+    </div>
+
+    <main class="proposal-card" id="proposal">
+      <header class="proposal-header">
+        <div>
+          <span class="brand-kicker">Pagliaro</span>
+          <h1>Orçamento personalizado</h1>
+        </div>
+        <div class="proposal-meta">
+          <span>Consultor</span>
+          <strong id="quote-seller">-</strong>
+          <span>WhatsApp</span>
+          <strong id="quote-whatsapp">-</strong>
+        </div>
+      </header>
+
+      <section class="proposal-body">
+        <div class="proposal-grid">
+          <div class="proposal-section">
+            <span>Cliente</span>
+            <strong id="quote-client">-</strong>
+          </div>
+          <div class="proposal-section">
+            <span>Plano</span>
+            <strong id="quote-plan">-</strong>
+          </div>
+          <div class="proposal-section">
+            <span>Faixa técnica</span>
+            <strong id="quote-range">-</strong>
+          </div>
+        </div>
+
+        <div class="proposal-grid">
+          <div class="proposal-section">
+            <span>Valor negociado</span>
+            <strong id="quote-condition">-</strong>
+          </div>
+          <div class="proposal-section">
+            <span>Média técnica</span>
+            <strong id="quote-average">-</strong>
+          </div>
+          <div class="proposal-section">
+            <span>Data</span>
+            <strong id="quote-date">-</strong>
+          </div>
+        </div>
+
+        <section>
+          <h2>Valores simulados</h2>
+          <table class="prices-table">
+            <thead>
+              <tr>
+                <th>Composição</th>
+                <th>Mensalidade</th>
+              </tr>
+            </thead>
+            <tbody id="quote-prices"></tbody>
+          </table>
+        </section>
+
+        <section class="proposal-section">
+          <h2>Benefícios inclusos</h2>
+          <ul class="benefits-list" id="quote-benefits"></ul>
+        </section>
+
+        <div class="notice-box" id="quote-notice"></div>
+
+        <div class="notice-box">
+          Valores sujeitos à confirmação cadastral e às condições comerciais vigentes na data de contratação.
+          Menores de 18 anos informados no núcleo familiar não entram no cálculo da média ponderada.
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="js/quote.js"></script>
+  </body>
+</html>

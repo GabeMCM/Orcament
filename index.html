@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagliaro | Gerador de Orçamento</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <span class="brand-kicker">Pagliaro</span>
+        <h1>Gerador de Orçamento</h1>
+      </div>
+    </header>
+
+    <main class="builder-shell">
+      <section class="builder-main">
+        <section class="panel seller-panel">
+          <div class="panel-title">
+            <div>
+              <span class="step">01</span>
+              <h2>Dados e plano</h2>
+            </div>
+          </div>
+          <div class="field-grid">
+            <label>
+              Vendedor
+              <input id="seller-name" type="text" autocomplete="name" placeholder="Nome do vendedor">
+            </label>
+            <label>
+              WhatsApp do vendedor
+              <input id="seller-whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+            </label>
+            <label>
+              Cliente
+              <input id="client-name" type="text" autocomplete="off" placeholder="Nome do cliente">
+            </label>
+          </div>
+
+          <fieldset class="compact-fieldset">
+            <legend class="legend-with-action">
+              <span>Planos</span>
+              <button type="button" class="help-button help-button-small" id="open-plan-details" aria-label="Ver inclusões dos planos">?</button>
+            </legend>
+            <div id="plan-options" class="plan-grid plan-grid-compact"></div>
+            <div id="selected-plan-info" class="selected-plan-info"></div>
+          </fieldset>
+          <p id="plan-note" class="fine-print visually-hidden"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <span class="step">02</span>
+              <h2>Idades dos participantes</h2>
+            </div>
+            <button type="button" class="ghost-button" id="add-age">Adicionar idade</button>
+          </div>
+
+          <p class="helper">Informe todos os participantes. Menores de 18 anos podem ser lançados, mas não entram na média familiar.</p>
+          <div id="all-ages" class="age-list age-list-wide"></div>
+
+          <div class="core-preview">
+            <div class="family-box-title">
+              <h3>Quem entra como incluso</h3>
+              <span id="core-capacity" class="capacity-pill">0 inclusos</span>
+            </div>
+            <p class="helper">Selecione o vínculo de cada participante. Use +Adicional quando alguém estiver fora da regra do plano escolhido.</p>
+            <div id="family-risk-range" class="risk-range">Faixa técnica: -</div>
+            <div id="core-assignment" class="core-assignment"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <span class="step">03</span>
+              <h2>Preço de negociação</h2>
+            </div>
+            <div class="price-title-actions">
+              <p id="price-hint">O vendedor negocia somente dentro da faixa autorizada.</p>
+              <button type="button" class="help-button" id="open-price-details" aria-label="Ver detalhes dos preços">?</button>
+            </div>
+          </div>
+          <div class="negotiation-box">
+            <div class="negotiation-values">
+              <div>
+                <span>Mínimo autorizado</span>
+                <strong id="price-min">R$ 0,00</strong>
+              </div>
+              <div>
+                <span>Preço escolhido</span>
+                <strong id="price-current">R$ 0,00</strong>
+              </div>
+              <div>
+                <span>Máximo técnico</span>
+                <strong id="price-max">R$ 0,00</strong>
+              </div>
+            </div>
+            <div id="price-options" class="price-options" role="radiogroup" aria-label="Opções de preço"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <span class="step">04</span>
+              <h2>Opcionais avulsos</h2>
+            </div>
+            <p>Pet adicional fixo por quantidade.</p>
+          </div>
+          <div id="optional-options" class="optional-grid"></div>
+          <p id="pet-included-note" class="fine-print"></p>
+        </section>
+      </section>
+
+      <aside class="summary-rail">
+        <section class="summary-hero">
+          <span>Resumo da simulação</span>
+          <strong id="summary-main-total">-</strong>
+          <p id="summary-caption">Os valores aparecem nas combinações abaixo.</p>
+        </section>
+
+        <section class="summary-card">
+          <h2>Leitura rápida</h2>
+          <dl class="summary-list">
+            <div>
+              <dt>Faixa técnica</dt>
+              <dd id="summary-range">-</dd>
+            </div>
+            <div>
+              <dt>Média técnica</dt>
+              <dd id="summary-average">-</dd>
+            </div>
+            <div>
+              <dt>Preço escolhido</dt>
+              <dd id="summary-condition">-</dd>
+            </div>
+            <div>
+              <dt>Inclusos</dt>
+              <dd id="summary-core">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="summary-card">
+          <h2>Combinações</h2>
+          <ul id="combo-list" class="combo-list"></ul>
+        </section>
+
+        <button type="button" id="generate-quote" class="generate-button">Gerar orçamento</button>
+      </aside>
+    </main>
+
+    <dialog class="price-modal" id="price-details-modal">
+      <div class="modal-header">
+        <div>
+          <span class="brand-kicker">Pagliaro</span>
+          <h2>Detalhes do preço</h2>
+        </div>
+        <button type="button" class="icon-button" id="close-price-details" aria-label="Fechar">x</button>
+      </div>
+      <div id="price-details-content" class="modal-content"></div>
+    </dialog>
+
+    <dialog class="price-modal plan-modal" id="plan-details-modal">
+      <div class="modal-header">
+        <div>
+          <span class="brand-kicker">Pagliaro</span>
+          <h2>Cola dos planos</h2>
+        </div>
+        <button type="button" class="icon-button" id="close-plan-details" aria-label="Fechar">x</button>
+      </div>
+      <div id="plan-details-content" class="modal-content"></div>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
