@@ -481,7 +481,7 @@ button:focus-visible {
 }
 
 .age-list-wide {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
 }
 
 .age-row {
@@ -492,7 +492,23 @@ button:focus-visible {
 }
 
 .age-row-wide {
-  grid-template-columns: 36px minmax(84px, 0.6fr) minmax(150px, 1fr) minmax(84px, auto) 42px;
+  grid-template-columns: 34px minmax(74px, 0.55fr) minmax(132px, 1fr) minmax(62px, auto) 38px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+.age-row-wide input,
+.age-row-wide select {
+  min-width: 0;
+}
+
+.age-row-wide .icon-button {
+  justify-self: end;
+  width: 38px;
+  min-height: 38px;
 }
 
 .age-row span {
@@ -509,8 +525,9 @@ button:focus-visible {
 
 .age-row strong {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   text-align: center;
+  white-space: nowrap;
 }
 
 .core-assignment {
